@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru" spellcheck="false"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Связи · Проверка подрядчика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#14253c;background:#f4f6f9;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#2459cf;--line:#dce1ea;--muted:#5e6f84}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cfd7e2;border-radius:8px;padding:9px 14px;min-width:0}button,select,summary{cursor:pointer}button{font-weight:550;font-size:14px}button:hover,select:hover{border-color:var(--blue);color:var(--blue)}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{color:white;background:#143fa9}header,.row,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#112641;color:white;padding:16px max(4%,(100vw - 1440px)/2);gap:18px}header b{font-size:23px;letter-spacing:-.7px}header span{font-size:13px;color:#cad6e9}header button{background:#ffffff0b;border-color:#51637a;color:white}header button:hover{border-color:white;color:white}header svg{margin-right:-9px}.push{margin-left:auto}main{width:min(92%,1440px);margin:32px auto}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;font-weight:650}h2{font-size:18px;letter-spacing:-.35px}.note,small,label{color:var(--muted);font-size:13px}label{display:block;font-weight:550}select,input{display:block;width:100%;margin-top:5px;font-weight:500;font-size:15px;color:#14253c;height:43px}select{text-overflow:ellipsis;padding-right:24px}.toolbar{margin:20px 0;display:grid;grid-template-columns:1fr 1fr 200px;gap:16px}.box{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29vw,420px)}.map{min-width:0;display:flex;flex-direction:column}.rail{border-left:1px solid var(--line);min-width:0}.bar{padding:16px 21px;border-bottom:1px solid var(--line);min-height:65px}.bar button{padding:5px 10px}.bar select{width:auto;margin:0;font-size:13px;height:34px;padding:4px 10px}.stage{flex:1;background-color:#fafbfd;background-image:radial-gradient(#d5dce7 .8px,transparent 1px);background-size:17px 17px;display:grid;align-items:center;overflow:auto;min-height:355px}.stage svg{width:100%;min-width:590px;display:block}.route{cursor:pointer}.route:hover path{stroke:#2459cf;stroke-width:3}.legend{padding:13px 20px;gap:18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}.legend i{display:inline-block;width:11px;height:11px;border-radius:100%;background:#2860d8;margin-right:6px}.legend i.sq{border-radius:2px;background:#0a8175}.legend i.dash{border-top:2px dashed #b9731e;width:20px;background:none;border-radius:0;height:4px}.choices{max-height:430px;overflow:auto}.item{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 20px;text-align:left;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}.item.active{color:#154db7;background:#eff5ff;box-shadow:inset 3px 0 var(--blue)}.item small{font-weight:400;display:block;margin-top:3px}.detail{padding:16px 22px;overflow-wrap:anywhere}.edge{padding-left:15px;border-left:2px solid #83a6ef;margin-bottom:15px}.edge:last-child{margin-bottom:0}.edge b,.edge small{display:block}.weak{border-color:#d39741}.weak small{color:#88551a}.summary{padding:20px 23px;margin-top:18px}.summary strong{font-size:24px;color:#0a736b;letter-spacing:-.8px}.summary p{margin:6px 0}.summary details{margin-top:12px;font-size:14px}footer{margin-top:17px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}dialog{border:none;border-radius:15px;color:inherit;padding:24px;width:min(94%,820px);max-height:90vh}dialog::backdrop{background:#0e203e80}.stack{display:grid;gap:14px;margin:17px 0}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}table{border-collapse:collapse;font-size:13px;width:100%;text-align:left}th,td{border-bottom:1px solid var(--line);padding:9px 6px;overflow-wrap:anywhere}td button{padding:3px 9px}.scroll{overflow:auto;max-height:260px}#msg{color:#9e3f17;overflow-wrap:anywhere}.warn{color:#965611;background:#fff2da;border-radius:5px;font-size:13px;padding:4px 9px}.empty{padding:24px;color:var(--muted)}[hidden]{display:none!important}#paper{display:none}
+@media(max-width:980px){.grid{grid-template-columns:100%}.rail{border:0;border-top:1px solid var(--line)}.stage{min-height:220px}.choices{max-height:none}.toolbar{grid-template-columns:1fr 1fr}.toolbar label:last-child{grid-column:1/-1}.stage svg{max-height:440px}}
+@media(max-width:600px){header{gap:10px;padding:12px 4%}header span{display:none}header button,button{padding:8px 10px;font-size:13px}main{margin:18px auto}.toolbar,.form{grid-template-columns:100%;gap:8px}.bar{padding:12px;gap:6px}.bar h2{font-size:16px}.legend{gap:10px;padding:10px;font-size:12px}.stage svg{min-width:0}.summary{padding:14px}.row{gap:8px}dialog{padding:16px}}
+@media print{body{background:white}header,main,dialog{display:none!important}#paper{display:block;overflow-wrap:anywhere}#paper section{break-inside:avoid;margin:16px 0}}
+#tabs{margin:-12px 0 25px;border-bottom:1px solid var(--line);gap:22px}
+#tabs button{border:0;border-bottom:3px solid transparent;padding:12px 0;background:none;color:var(--muted);border-radius:0}
+#tabs button[aria-current=true]{border-color:var(--blue);color:var(--blue)}
+.intro{margin:4vh auto 26px}.intro h1{margin:12px 0 6px;font-size:clamp(27px,3.8vw,46px);line-height:1.13}
+#shop{max-width:1000px;margin:auto}.intro p,.offer p{color:#516379;line-height:1.65}
+.checkout,.figuregrid{display:grid;grid-template-columns:1fr 1fr}.figuregrid{gap:20px;align-items:start}
+.pick,.offer{display:grid;padding:clamp(18px,3vw,40px);gap:18px;align-content:center;min-width:0}.pick button,#pay{padding:14px 18px;font-size:16px}
+.offer{background:#e8effb;align-content:start}.offer h2{font-size:23px;letter-spacing:-.7px}.offer p{margin:0}.offer #pay{width:100%;margin:12px 0 6px;background:#06695e;border-color:#06695e}
+.big,#figures .big{font-size:32px;letter-spacing:-1px;color:#0a665c}.success{color:#146356;font-weight:600}
+#receipt{margin-top:24px}#clientReport{overflow-wrap:anywhere}#clientReport section,#paper section{border-top:1px solid #d6deeb;padding:15px 0}#clientReport h1{font-size:27px}#clientReport h2,#paper h2{margin-bottom:10px}
+#clientReport .edge,#paper .edge{margin:12px 0}.figuregrid .form{margin:12px 0 20px;gap:12px}.figuregrid h2{margin:10px 0}.figuregrid input{margin-top:auto}.figuregrid label{display:flex;flex-direction:column;gap:5px}
+#figures .loss{color:#b43727}#figures td:last-child,#figures th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#figures td{font-size:14px}#figures p{margin:10px 0}#figures .total{background:#f0f5ff;font-weight:650}
+a{color:#1754b4}textarea{resize:vertical;font:inherit;width:100%;padding:10px;border:1px solid #ccd5e2;border-radius:8px}#matches label{display:flex;align-items:center;gap:10px}#matches input{height:20px;width:20px}
+@media(max-width:810px){.figuregrid,.checkout{grid-template-columns:1fr}.figuregrid{gap:0}#tabs{gap:12px}#tabs button{font-size:13px}.intro{margin-top:18px}.figuregrid aside{grid-row:1}}
+@media print{#paper .note{font-size:12px}}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="#87c2ff"><path stroke="#87c2ff" stroke-width="2.4" d="M6 17 21 6 26 25Z" fill="none"/><circle cx="6" cy="17" r="5"/><circle cx="21" cy="6" r="5"/><circle cx="26" cy="25" r="5" fill="#65dbc6"/></svg><b>Связи</b><span>Локальная версия</span><button class="push" id="data">Мои данные</button><button id="print">Печать / PDF</button></header>
+<main><nav id="tabs" class="row"><button id="client">Для клиента</button><button id="operator">Данные и граф</button><button id="budget">Экономика</button></nav>
+<section id="shop">
+<div class="intro"><div class="row"><span id="testflag" class="warn">Демонстрация без списания</span><span id="sourceInfo" class="note"></span></div><h1>Как сотрудник связан с подрядчиком?</h1><p>Выберите пару из загруженной базы. Сначала проверим, хватит ли данных для отчёта.</p></div>
+<div class="checkout box" id="checkout">
+<div class="pick"><label>Сотрудник<select id="buyerA"></select></label><label>Подрядчик<select id="buyerB"></select></label>
+<button id="prepare" class="primary">Проверить наличие данных</button>
+<small>Только локальные записи. Подключить свои данные можно во вкладке «Данные и граф».</small></div>
+<div class="offer"><h2 id="offerTitle">Что войдёт в отчёт</h2><p id="offerText">Цепочки связей между людьми и компаниями, источники и отметки о проверке. При наличии протоколов — доля рекомендаций по категориям закупок.</p><div id="ready" hidden><div class="row"><strong class="big" id="amount"></strong><span class="note">за один отчёт</span></div><button id="pay" class="primary">Имитировать оплату</button><p class="note">Тестовый режим. Карта не нужна, деньги не спишутся.</p></div></div></div>
+<div id="receipt" hidden><div class="row"><span class="success">Тестовая оплата прошла</span><button class="push" id="customerPrint">Печать / PDF</button><button id="again">Новая проверка</button></div><article id="clientReport" class="box summary"></article></div>
+</section>
+<section id="economy" hidden>
+<div class="row"><h1>Экономика отчёта</h1><button class="push" id="preset1">100 ₽ после оплаты</button><button id="preset2">100 ₽ заранее</button><button id="preset3">Локально</button><button id="preset4">С поиском</button></div>
+<p class="note">Сценарии меняют только расчёт и тестовую цену. Никаких запросов к платным сервисам.</p>
+<div class="figuregrid">
+<div class="box summary">
+<h2>Продажи за месяц</h2>
+<div class="form">
+<label>Цена отчёта, ₽<input id="price" type="number" min="1" max="1000000" step="1" value="1000"></label>
+<label>Оплачено отчётов<input id="sales" type="number" min="1" step="1" value="100"></label>
+<label>Конверсия в оплату, %<input id="conv" type="number" min="0.01" max="100" step="any" value="20"></label>
+<label>Привлечение на продажу, ₽<input id="cac" type="number" min="0" step="any" value="0"></label>
+</div>
+<h2>До оплаты</h2>
+<div class="form">
+<label>На одну попытку, ₽<input id="before" type="number" min="0" step="any" value="0"></label>
+<label>Запросов поиска на попытку<input id="queries" type="number" min="0" step="1" value="0"></label>
+</div>
+<label>Режим поиска<select id="rate"><option value="0.488">Яндекс днём · 0,488 ₽</option><option value="0.02541">Ночью с задержкой · 0,02541 ₽</option><option value="0">Своя база · 0 ₽</option></select></label>
+<h2>После оплаты</h2>
+<div class="form"><label>Данные и обработка, ₽<input id="after" type="number" min="0" step="any" value="100"></label>
+<label>Комиссия с НДС, %<input id="fee" type="number" min="0" max="100" step="any" value="4.27"></label>
+<label>Резерв на налоги, % выручки<input id="tax" type="number" min="0" max="100" step="any" value="6"></label>
+<label>Чек и поддержка, ₽<input id="support" type="number" min="0" step="any" value="0"></label>
+<label>Время на продажу, мин<input id="minutes" type="number" min="0" step="any" value="0"></label>
+<label>Ставка за час, ₽<input id="hour" type="number" min="0" step="any" value="900"></label></div>
+<h2>Постоянные расходы</h2>
+<div class="form"><label>Подписки на данные, ₽/год<input id="year" type="number" min="0" step="any" value="0"></label>
+<label>Сервер и прочее, ₽/мес.<input id="fixed" type="number" min="0" step="any" value="0"></label></div>
+</div>
+<aside><div class="box summary" id="figures" aria-live="polite"></div><div class="box summary"><h2>Что заложено в расчёт</h2>
+<p class="note">На 18.12.2026. Сценарий «С поиском» предполагает 30 дневных запросов на каждую попытку, 56 000 ₽ в год за данные, 3 000 ₽ в месяц за сервер и пять минут работы на продажу. Цены на труд и сервер условные. Покупка подписки не гарантирует право перепродажи данных.</p>
+<p class="note">В базовом примере комиссия за карту 3,5% плюс 22% НДС от комиссии. Налоговый резерв 6% условный. Подставьте ваши условия, затраты на возвраты и чеки. Покупка годового тарифа распределена на 12 месяцев. Фактический платёж может быть авансовым.</p>
+<p class="note">Тарифы можно сверить на сайтах <a href="https://yookassa.ru/docs/support/payments/fees" target="_blank" rel="noreferrer">ЮKassa</a>, <a href="https://yandex.cloud/ru/docs/search-api/pricing" target="_blank" rel="noreferrer">Яндекса</a> и <a href="https://dadata.ru/product/find-party/" target="_blank" rel="noreferrer">DaData</a>. Ссылки открываются вручную.</p></div></aside>
+</div></section>
+<section id="workbench" hidden>
+
+<div class="row"><h1>Проверка подрядчика</h1><span id="mode" class="warn"></span><button class="push" id="order" title="Скачать приватный файл для сервера оплаты">Заказ для сервера</button><button class="primary" id="add">+ Добавить запись</button></div>
+<div class="toolbar"><label>Сотрудник<select id="a"></select></label><label>Подрядчик<select id="b"></select></label><label>Глубина поиска<select id="depth"><option value="1">Прямая связь</option><option value="2">До 1 посредника</option><option value="3" selected>До 2 посредников</option><option value="4">До 3 посредников</option></select></label></div>
+<div class="box grid">
+<div class="map"><div class="row bar"><h2>Карта связей</h2><select class="push" id="filter" aria-label="Статус связей"><option value="all">Все записи</option><option value="verified">Только проверенные</option></select></div>
+<div id="graph" class="stage"></div>
+<div class="row legend"><span><i></i>Человек</span><span><i class="sq"></i>Организация</span><span><i class="dash"></i>Требует проверки</span></div></div>
+<div class="rail"><div class="row bar"><h2 id="count"></h2><button class="push" id="prev" aria-label="Предыдущая цепочка">‹</button><button id="next" aria-label="Следующая цепочка">›</button></div><div class="choices" id="list"></div></div>
+</div>
+<section class="box summary" id="stats"></section>
+<footer class="note"><span>Цепочка показывает связь по записям. Сама по себе она не доказывает конфликт интересов.</span><span>Данные хранятся во вкладке до перезагрузки. Сохраните CSV перед выходом.</span></footer>
+</section></main>
+<dialog id="dlg"><div class="row"><h2>Записи и источники</h2><button class="push" id="close">Готово</button></div>
+<div class="stack">
+<div class="row"><button id="clear">Начать с нуля</button><button id="load" class="primary">Загрузить CSV</button><input id="file" type="file" accept=".csv,.txt,.tsv" hidden><button id="save">Сохранить CSV</button><button id="demo">Вернуть пример</button></div>
+<p class="note" id="state"></p>
+<details><summary>Найти имена в тексте выписки или на странице команды</summary><div class="stack">
+<p class="note">Сначала внесите известные контакты сотрудника через форму или CSV. Получите <a href="https://egrul.nalog.ru/" rel="noreferrer" target="_blank">выписку ФНС</a> или откройте разрешённый источник. Скопируйте нужный фрагмент сюда. Программа ищет полные имена из вашей таблицы в прямом и обратном порядке. Она не устанавливает личность и должность.</p>
+<label>Подрядчик<input id="company" list="known" placeholder="Точное название из таблицы или новое"></label>
+<label>Источник<input id="reference" placeholder="Название, дата или URL"></label>
+<textarea id="excerpt" rows="5" maxlength="250000" placeholder="Текст из документа без лишних персональных данных"></textarea>
+<button id="match">Найти совпадения</button><div id="matches"></div><button id="append" hidden>Добавить отмеченные упоминания</button>
+</div></details>
+<details><summary>Как заполнить таблицу</summary><div class="stack">
+<p>Сохраните пример и замените строки в Excel или другом редакторе. Используйте CSV в UTF-8. Подойдут точка с запятой, запятая или табуляция. Одна строка описывает один факт. Загрузка заменит текущий набор. Сервис не ищет сведения в интернете.</p>
+<p>Первые семь столбцов обязательны. Для человека укажите тип «Человек», для компании — «Организация». Имена должны совпадать во всех строках. Добавьте к однофамильцам разные коды, а к компаниям — ИНН. Для поиска цепочек направление связи не важно.</p>
+<p>Для закупки используйте связь «Рекомендация» от сотрудника к организации, укажите категорию и уникальный номер закупки. Эту связь учитываем только в статистике. Если рекомендовано несколько компаний в одной закупке, каждая получает одну отметку.</p>
+<p>Статус «Да» ставьте после собственной проверки источника. Год или период — справочное поле. Программа не проверяет совпадение дат и личности. Используйте только данные, которые вам разрешено обрабатывать.</p><button id="sample">Скачать пример CSV</button></div></details>
+<form id="editor" autocomplete="off"><div class="form">
+<label>От кого<input id="from" list="known" required placeholder="Сотрудник или компания"></label><label>Тип<select id="ft"><option>Человек</option><option>Организация</option></select></label>
+<label>К кому<input id="to" list="known" required placeholder="Имя или название"></label><label>Тип<select id="tt"><option>Организация</option><option>Человек</option></select></label>
+<label>Связь<input id="rel" list="relations" required placeholder="Например, Работает"></label><label>Источник<input id="src" required placeholder="Название документа или ссылка"></label>
+<label>Проверено вами<select id="ok"><option>Нет</option><option>Да</option></select></label><label>Дата или период<input id="date" placeholder="Например, 2022–2024"></label>
+<label>Категория закупки<input id="cat" placeholder="Для рекомендаций"></label><label>Номер закупки<input id="deal" placeholder="Для рекомендаций"></label></div>
+<datalist id="known"></datalist><datalist id="relations"><option>Работает</option><option>Работал</option><option>Директор</option><option>Учредитель</option><option>Друзья в соцсети</option><option>Совместный проект</option><option>Рекомендация</option></datalist>
+<div class="row" style="margin-top:14px"><button class="primary" id="commit">Добавить</button><button type="button" id="cancel" hidden>Отменить правку</button></div></form>
+<p id="msg" role="status"></p><div class="scroll"><table><thead><tr><th>От кого</th><th>Связь</th><th>К кому</th><th>Источник</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div><div class="row"><button id="back">Назад</button><span id="page"></span><button id="forward">Вперёд</button></div>
+</div></dialog>
+<div id="paper"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key=x=>x.trim().replace(/\s+/g,' ').toLowerCase(),P='Человек',O='Организация',R='Рекомендация';
+const fields='from ft to tt rel src ok date cat deal'.split(' '), titles=['От кого','Тип 1','К кому','Тип 2','Связь','Источник','Проверено','Период','Категория','Закупка'];
+const A='Илья Серов',B='ООО «Маяк»',C='Анна Рощина',D='Олег Белов',E='АО «Спектр»',F='Мария Орлова';
+const sample=[
+[A,P,C,P,'Друзья в соцсети','Карточка профиля, пример','Нет','2025'],
+[C,P,B,O,'Коммерческий директор','Сайт компании, раздел «Команда»','Да','2024–2026'],
+[A,P,E,O,'Работал','Анкета сотрудника','Да','2019–2022'],
+[D,P,E,O,'Работал','Биография на сайте конференции','Да','2020–2023'],
+[D,P,B,O,'Учредитель','Выписка из реестра','Да','2023–2026'],
+[A,P,F,P,'Совместный проект','Программа форума','Да','2021'],
+[F,P,B,O,'Консультант','Презентация подрядчика','Нет','2025'],
+...[1,2,3,4,5,6,7,8].map(n=>[A,P,n%4?B:'ООО «Кадр»',O,R,'Протокол № '+n,'Да','2026','Видеосъёмка','В-'+n])
+].map(r=>fields.map((_,i)=>r[i]||''));
+let data=sample.slice(),demo=true,dirty=false,edit=-1,page=0,types,paths=[],pos=0,limited=false,stats='';
+function validate(rows){
+ if(rows.length>15000)throw Error('Максимум 15 000 строк.');
+ const names=new Map(),res=[];
+ for(let [i,row] of rows.entries()){
+ let r=fields.map((_,j)=>(row[j]||'').trim()),[a,t,b,u,h,s,v,d,c,z]=r;
+ const fail=m=>{throw Error('Запись '+(i+1)+'. '+m)};
+ if(row.length>10||r.slice(0,7).some(x=>!x))fail('Проверьте столбцы и обязательные поля.');
+ if(r.some(x=>x.length>1000||/^[=+@\-＝＋＠－]/u.test(x)||/[\x00-\x1f]/.test(x)))fail('Уберите формулы, начальные знаки = + - @, переносы или слишком длинные поля.');
+ if(!['Да','Нет'].includes(v))fail('В поле «Проверено» укажите Да или Нет.');
+ if(key(a)===key(b))fail('Совпадают оба участника.');
+ for(const [x,y] of [[a,t],[b,u]]){
+ if(![P,O].includes(y))fail('Неизвестный тип участника.');
+ if(names.has(key(x))&&names.get(key(x))!==x+y)fail('Уточните написание или тип участника «'+x+'».');
+ names.set(key(x),x+y)}
+ if(key(h)===key(R)){r[4]=R;if(!c||!z||t!==P||u!==O)fail('Для рекомендации нужны сотрудник, организация, категория и номер закупки.')}
+ res.push(r)}
+ return res
+}
+function parseCSV(s){
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim();
+ if(s.includes('\uFFFD'))throw Error('Сохраните таблицу в кодировке UTF-8.');
+ let sep=[';',',','\t'].find(x=>s.split('\n')[0].includes(x)),row=[],all=[],f='',quote=false;
+ if(!sep)throw Error('Не найден разделитель CSV.');
+ for(let i=0;i<=s.length;i++){
+ const ch=s[i]??'\n';
+ if(ch==='"'){if(quote&&s[i+1]==='"'){f+='"';i++}else quote=!quote}
+ else if(!quote&&(ch===sep||ch==='\n')){row.push(f.trim());f='';if(ch==='\n'){if(row.some(Boolean))all.push(row);row=[]}}
+ else f+=ch}
+ if(quote)throw Error('Незакрытые кавычки.');
+ const head=all.shift()||[];
+ if(head.length<7||head.some((x,i)=>x!==titles[i]))throw Error('Заголовок не совпадает с образцом. Скачайте пример CSV.');
+ if(!all.length)throw Error('Нет записей.');
+ if(all.some(r=>r.length>head.length))throw Error('В таблице есть строки с лишними столбцами.');
+ return validate(all)
+}
+function csv(rows){return '\uFEFF'+[titles,...rows].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(';')).join('\r\n')}
+function download(rows,name){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+function find(rows,a,b,depth){
+ const adj=new Map(),seen=new Set(),out=[];let budget=80000;
+ for(let r of rows){if(r[4]===R||seen.has(JSON.stringify(r)))continue;seen.add(JSON.stringify(r));
+ for(let x of [r[0],r[2]]){if(!adj.has(x))adj.set(x,[]);adj.get(x).push(r)}}
+ function walk(ns,es,n){
+ for(const r of adj.get(ns.at(-1))||[]){
+ if(--budget<0||out.length>=100)return;
+ const x=r[0]===ns.at(-1)?r[2]:r[0];if(ns.includes(x))continue;
+ if(x===b){if(n===1)out.push({ns:[...ns,x],es:[...es,r]})}
+ else if(n>1)walk([...ns,x],[...es,r],n-1)
+ }}
+ for(let i=1;i<=depth&&budget>0&&out.length<100;i++)walk([a],[],i);
+ return [out,budget<=0||out.length>=100]
+}
+function counts(rows,a,b){
+ const map=new Map();
+ for(let [x,,y,,h,,,,c,z] of rows)if(h===R&&x===a){
+ if(!map.has(c))map.set(c,[new Set(),new Set()]);const [hits,total]=map.get(c);total.add(z);if(y===b)hits.add(z)}
+ return [...map].map(([c,[hits,total]])=>[c,hits.size,total.size])
+}
+const plural=n=>n%10===1&&n%100!==11?'цепочка':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'цепочки':'цепочек';
+function graph(){
+ const mobile=window.innerWidth<=600,W=mobile?370:810,H=mobile?480:440,ax=mobile?185:104,ay=mobile?55:215,bx=mobile?185:706,by=mobile?413:215;
+ if(!paths.length){$('graph').innerHTML='<div class="empty">'+(!data.length?'Добавьте запись или загрузите CSV.':limited?'Поиск остановлен по лимиту. Уменьшите глубину.':'В выбранных данных цепочек не найдено. Проверьте имена, фильтр и глубину поиска.')+'</div>';return}
+ let parts='',nodes='',labels='';
+ const short=(x,l)=>esc(x.length>l?x.slice(0,l-1)+'…':x);
+ function node(name,x,y,large=false){
+ let org=types.get(name)===O,c=org?'#0c8074':'#265bd1',r=large?30:23;
+ let shape=org?'<rect x="'+(-r)+'" y="'+(-r)+'" width="'+(r*2)+'" height="'+(r*2)+'" rx="8"/>':'<circle r="'+r+'"/>';
+ const icon=org?'<path d="M-12 11H12M-9 10V-11H6V10M6 -3H11V10M-5 -6H-3M0 -6H2M-5 -1H-3M0 -1H2M-5 4H-3M0 4H2"/>':'<circle cy="-5" r="5.6"/><path d="M-11 11Q-10 2 0 2T11 11"/>';
+ return '<g transform="translate('+x+' '+y+')"><title>'+esc(name)+'</title><g fill="'+(large?c:'white')+'" stroke="'+c+'" stroke-width="2">'+shape+'</g><g stroke="'+(large?'white':c)+'" stroke-width="2" fill="none" stroke-linecap="round">'+icon+'</g><text y="'+(r+20)+'" font-weight="600" font-size="'+(mobile?12:14)+'" fill="#152941" stroke="#fafbfd" stroke-width="5" paint-order="stroke">'+short(name,mobile?(large?30:14):19)+'</text></g>'
+ }
+ let start=Math.floor(pos/3)*3,group=paths.slice(start,start+3);
+ group.forEach(({ns,es},i)=>{
+ let lane=(i-(group.length-1)/2)*(mobile?116:140),points=[[ax,ay]],mid='';
+ for(let j=1;j<ns.length-1;j++){
+ let t=j/(ns.length-1),x=mobile?ax+lane:ax+540*t+30,y=mobile?ay+284*t+35:ay+lane;
+ points.push([x,y]);mid+=node(ns[j],x,y)}
+ points.push([bx,by]);
+ let idx=start+i,on=idx===pos,lines='';
+ es.forEach((r,j)=>{
+ let [x,y]=points[j],[u,v]=points[j+1],weak=r[6]!=='Да',direct=es.length===1;
+ let d='M'+x+' '+y+(direct?(mobile?' Q'+(x+2*lane)+' '+((y+v)/2):' Q'+((x+u)/2)+' '+(y+2*lane)):' L')+' '+u+' '+v;
+ lines+='<path d="'+d+'" stroke="'+(weak?'#bd7e24':on?'#2e67d8':'#859cbd')+'" stroke-width="'+(on?2.8:1.9)+'" fill="none" '+(weak?'stroke-dasharray="6 5"':'')+'/><path d="'+d+'" stroke="transparent" stroke-width="15" fill="none"/>';
+ if(direct||(!mobile&&es.length===2)){
+ let tx=direct?ax+(mobile?lane:(bx-ax)/2):(x+u)/2,ty=direct?ay+(mobile?(by-ay)/2:lane):(y+v)/2;
+ mid+='<text x="'+tx+'" y="'+(ty-9)+'" stroke="#fafbfd" stroke-width="6" paint-order="stroke" font-size="13" fill="#354d69">'+short(r[4],mobile?12:19)+'</text>'}
+ });
+ const wrap=s=>'<g class="route" data-idx="'+idx+'" opacity="'+(on?1:.73)+'">'+s+'</g>';
+ parts+=wrap(lines);nodes+=wrap(mid)
+ });
+ $('graph').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" text-anchor="middle" aria-label="Цепочки от сотрудника до компании">'+parts+nodes+node($('a').value,ax,ay,true)+node($('b').value,bx,by,true)+'</svg>'
+}
+function evidence(path){return path.es.map(([x,,y,,h,s,v,d])=>'<div class="edge '+(v==='Да'?'':'weak')+'"><b>'+esc(x)+' · '+esc(h)+' · '+esc(y)+'</b><small>'+esc(s)+(d?' · '+esc(d):'')+' · '+(v==='Да'?'Проверено по отметке в таблице':'Требует проверки')+'</small></div>').join('')}
+function selectPath(n){
+ pos=paths.length?(n+paths.length)%paths.length:0;
+ $('count').textContent=paths.length+(limited?'+':'')+' '+plural(paths.length);
+ $('prev').hidden=$('next').hidden=paths.length<2;
+ const start=pos-pos%3;
+ $('list').innerHTML=(limited?'<div class="note detail">Достигнут лимит поиска. Показана часть результатов.</div>':'')+(paths.length>3?'<div class="note detail">Показаны '+(start+1)+'–'+Math.min(start+3,paths.length)+' из '+paths.length+'</div>':'')+paths.slice(start,start+3).map((p,i)=>{
+ let j=i+start,active=j===pos;
+ return '<button class="item '+(active?'active':'')+'" data-idx="'+j+'" aria-pressed="'+active+'"><span>'+esc(p.ns.slice(1,-1).join(' → ')||p.es[0][4])+'<small>'+ (p.es.some(r=>r[6]!=='Да')?'Требует проверки':'Все звенья отмечены проверенными')+'</small></span>'+(active?'✓':'')+'</button>'+(active?'<div class="detail">'+evidence(p)+'</div>':'')
+ }).join('')+(!paths.length?'<p class="empty">Отсутствие записей не исключает связи.</p>':'');
+ $('list').scrollTop=0;graph()
+}
+function run(){
+ let a=$('a').value,b=$('b').value,rows=data.filter(r=>$('filter').value==='all'||r[6]==='Да');
+ [paths,limited]=find(rows,a,b,+$('depth').value);selectPath(0);
+ let vals=counts(rows,a,b),recs=rows.filter(r=>r[0]===a&&r[4]===R);
+ stats='<h2>Рекомендации сотрудника</h2>'+(!vals.length?'<p class="note">Нет записей о рекомендациях в выбранных данных.</p>':vals.map(([c,n,total])=>'<p><strong>'+n+' из '+total+'</strong> &nbsp; '+esc(c)+' · '+esc(b)+' рекомендован в '+Math.round(n*100/total)+'% закупок этой категории с рекомендациями сотрудника.</p>').join('')+'<p class="note">Считаем уникальные номера закупок внутри категории. Учитываем только загруженные рекомендации. Победитель закупки может быть другим.</p><details><summary>Посмотреть записи ('+recs.length+')</summary><div class="scroll"><table><tr><th>Закупка</th><th>Категория</th><th>Компания</th><th>Источник</th><th>Проверено</th></tr>'+recs.map(r=>'<tr>'+[9,8,2,5,6].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'</tr>').join('')+'</table></div></details>');
+ $('stats').innerHTML=stats
+}
+function refresh(){
+ types=new Map();for(let [x,t,y,u] of data){types.set(x,t);types.set(y,u)}
+ const names=[...types.keys()],opts=ns=>ns.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ for(let [id,t] of [['a',P],['b',O]]){let prev=$(id).value,ns=names.filter(x=>types.get(x)===t);$(id).innerHTML=opts(ns);if(ns.includes(prev))$(id).value=prev}
+ $('known').innerHTML=opts(names);$('mode').textContent=demo?(dirty?'Пример с правками':'Вымышленный пример'):'Записей в таблице · '+data.length;
+ $('mode').className=demo?'warn':'note';run();table();copyOptions();hideMatches()
+}
+function table(){
+ $('state').textContent=(demo?'Сейчас открыты вымышленные данные. Перед вводом своих нажмите «Начать с нуля». ':'')+'Записей в таблице — '+data.length+'. Изменения действуют до перезагрузки вкладки.';
+ page=Math.min(page,Math.max(0,Math.ceil(data.length/20)-1));$('back').disabled=page===0;$('forward').disabled=(page+1)*20>=data.length;
+ $('page').textContent=data.length?'Страница '+(page+1)+' из '+Math.ceil(data.length/20):'Нет записей';
+ $('rows').innerHTML=data.slice(page*20,page*20+20).map((r,j)=>'<tr>'+[0,4,2,5].map(i=>'<td>'+esc(r[i])+'</td>').join('')+'<td><button data-edit="'+(page*20+j)+'">Изменить</button> <button data-del="'+(page*20+j)+'">Удалить</button></td></tr>').join('');
+}
+function reset(){edit=-1;$('editor').reset();$('cancel').hidden=true;$('commit').textContent='Добавить';$('msg').textContent=''}
+function change(rows,isDemo=false){for(let id of ['excerpt','reference','company'])$(id).value='';data=rows;demo=isDemo;dirty=false;page=0;reset();$('filter').value='all';$('depth').value=3;$('a').value=$('b').value='';refresh()}
+function replaceOK(){return (!dirty&&(demo||!data.length))||confirm('Заменить текущую таблицу? Несохранённые записи будут потеряны.')}
+$('editor').onsubmit=e=>{e.preventDefault();try{
+ let r=fields.map(id=>$(id).value.trim()),next=data.slice();
+ if(edit<0)next.push(r);else next[edit]=r;
+ data=validate(next);dirty=true;page=edit<0?Math.floor((data.length-1)/20):page;reset();refresh();$('msg').textContent='Запись сохранена во вкладке.'
+ }catch(err){$('msg').textContent=err.message}};
+$('rows').onclick=e=>{let {edit:i,del:j}=e.target.dataset;
+ if(i!==undefined){edit=+i;fields.forEach((id,k)=>$(id).value=data[i][k]);$('commit').textContent='Изменить запись';$('cancel').hidden=false;$('from').focus()}
+ if(j!==undefined&&confirm('Удалить запись?')){data.splice(+j,1);dirty=true;reset();refresh()}};
+$('cancel').onclick=reset;$('forward').onclick=()=>{page++;table()};$('back').onclick=()=>{page--;table()};
+$('add').onclick=$('data').onclick=()=>{$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>$('dlg').close();
+$('demo').onclick=()=>{if(replaceOK())change(sample.slice(),true)};
+$('clear').onclick=()=>{if(replaceOK())change([])};
+$('sample').onclick=()=>download(sample,'Primer.csv');$('save').onclick=()=>{download(data,'Svyazi.csv')};
+$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>8000000)throw Error('Максимальный размер файла — 8 МБ.');let rows=parseCSV(await f.text());if(replaceOK()){change(rows);$('dlg').close()}}
+ catch(err){$('msg').textContent=err.message;$('msg').scrollIntoView({block:'center'})}};
+for(let id of ['a','b','filter','depth'])$(id).onchange=run;
+$('next').onclick=()=>selectPath(pos+1);$('prev').onclick=()=>selectPath(pos-1);
+$('list').onclick=$('graph').onclick=e=>{let target=e.target.closest('[data-idx]');if(target)selectPath(+target.dataset.idx)};
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+window.addEventListener('resize',graph);
+for(const [id,t] of [['from','ft'],['to','tt']])$(id).onchange=()=>{if(types.has($(id).value))$(t).value=types.get($(id).value)};
+$('rel').onchange=()=>{if(key($('rel').value)===key(R)){$('ft').value=P;$('tt').value=O}};
+const money=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽', pct=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const nums='price sales conv cac before queries rate after fee tax support minutes hour year fixed'.split(' ');
+function calc(v){
+ const attempts=Math.ceil(v.sales*100/v.conv), scan=v.before+v.queries*v.rate, prep=attempts*scan/v.sales, commission=Math.round(v.price*v.fee)/100, reserve=v.price*v.tax/100, labor=v.minutes*v.hour/60;
+ const base=v.price-v.cac-v.after-v.support-commission-reserve-labor, margin=base-prep, fixed=v.fixed+v.year/12, total=Math.round((v.sales*margin-fixed)*100)/100, unit=total/v.sales;
+ const breakeven=base-scan*100/v.conv, n=breakeven>0?Math.max(1,Math.ceil(fixed/breakeven)):null, hurdle=base-fixed/v.sales;
+ return {attempts,scan,prep,commission,reserve,labor,margin,fixed,total,unit,n,minimum:hurdle>0?100*scan/hurdle:null}
+}
+function values(){return Object.fromEntries(nums.map(id=>[id,Number($(id).value)]))}
+function calculate(){
+ let v=values();
+ if(nums.some(id=>$(id).value===''||!$(id).checkValidity()||v[id]>1e8)){ $('figures').textContent='Проверьте значения. Укажите хотя бы одну продажу, цену от 1 ₽ и конверсию от 0,01 до 100%.';return }
+ let m=calc(v),row=(a,b,c='')=>'<tr class="'+c+'"><td>'+a+'</td><td>'+money(b)+'</td></tr>';
+ $('figures').innerHTML='<div class="note">Остаток за месяц по заданным расходам</div><strong class="big '+(m.total<0?'loss':'')+'">'+money(m.total)+'</strong><p>'+money(m.unit)+' на отчёт · '+pct(m.unit/v.price*100)+' от цены</p><p class="note">'+m.attempts+' проверок → '+v.sales+' оплат · Выручка '+money(v.sales*v.price)+'</p><table>'+row('Цена',v.price)+row('Проверки до оплаты',m.prep)+row('Данные после оплаты',v.after)+row('Приём платежа',m.commission)+row('Резерв на налоги',m.reserve)+row('Труд, чек и поддержка',m.labor+v.support)+row('Привлечение',v.cac)+row('Вклад до постоянных расходов',m.margin,'total')+row('Доля постоянных расходов',m.fixed/v.sales)+row('Расходы на продажу',v.price-m.unit,'total')+'</table><p>Для покрытия расходов '+(m.n?'нужно примерно '+m.n+' оплат в месяц.':'не хватает вклада с продажи даже без постоянных затрат.')+'</p><p class="note">'+(m.minimum===null||m.minimum>100?'При заданном объёме продаж даже 100% конверсии не дадут положительного остатка.':m.scan?'Порог конверсии при этом объёме продаж ≈ '+pct(m.minimum)+'. Одна попытка стоит '+money(m.scan)+'.':'При бесплатной подготовке нет расходов на неоплаченные попытки.')+'</p><h2>Если конверсия изменится</h2><table><tr><th>Конверсия</th><th>Попытки</th><th>За месяц</th></tr>'+[5,10,20,50,100].map(conv=>{let s=calc({...v,conv});return '<tr><td>'+conv+'%</td><td>'+s.attempts+'</td><td>'+money(s.total)+'</td></tr>'}).join('')+'</table><p class="note">Число продаж фиксировано. Попытки округляем вверх. Для расчёта окупаемости используем среднюю конверсию.</p>'
+}
+function preset(i){
+ let x=[1000,100,20,0,0,0,0.488,100,4.27,6,0,0,900,0,0];
+ if(i===2){x[4]=100;x[7]=0}
+ if(i===3){x[6]=0;x[7]=0}
+ if(i===4){x[5]=30;x[7]=0;x[11]=5;x[13]=56000;x[14]=3000}
+ nums.forEach((id,j)=>$(id).value=String(x[j]));calculate()
+}
+nums.forEach(id=>$(id).oninput=calculate);
+for(let i=1;i<=4;i++)$('preset'+i).onclick=()=>preset(i);
+function resetBuyer(){
+ $('ready').hidden=true;$('receipt').hidden=true;$('checkout').hidden=false;$('clientReport').innerHTML='';
+ $('offerTitle').textContent='Что войдёт в отчёт';$('offerText').textContent='Цепочки связей, источники и отметки о проверке. При наличии протоколов — доля рекомендаций по категориям закупок. Проверка не доказывает конфликт интересов.';
+ $('sourceInfo').textContent=$('mode').textContent;$('prepare').disabled=!$('buyerA').value||!$('buyerB').value;
+ if($('prepare').disabled)$('offerText').textContent='Добавьте хотя бы одного человека и одну организацию во вкладке «Данные и граф».'
+}
+function tab(id){
+ for(let [t,s] of [['client','shop'],['operator','workbench'],['budget','economy']]){$(s).hidden=id!==t;$(t).setAttribute('aria-current',String(t===id))}
+ $('data').hidden=$('print').hidden=id!=='operator';
+ if(id==='client'){copyOptions();resetBuyer()}if(id==='budget')calculate()
+}
+for(let t of ['client','operator','budget'])$(t).onclick=()=>tab(t);
+function copyOptions(){for(let [x,y] of [['a','buyerA'],['b','buyerB']]){$(y).innerHTML=$(x).innerHTML;$(y).value=$(x).value}}
+function buildReport(){
+ const a=$('a').value,b=$('b').value, verified=paths.filter(p=>p.es.every(r=>r[6]==='Да')).length;
+ const rs=data.filter(r=>r[0]===a&&r[4]===R&&($('filter').value==='all'||r[6]==='Да'));
+ let ns=counts(rs,a,b),date=new Date().toLocaleDateString('ru-RU');
+ return {person:a,company:b,date,example:demo,depth:+$('depth').value,onlyVerified:$('filter').value==='verified',limited,verified,paths:paths.map(p=>({route:p.ns,links:p.es.map(r=>r.slice(0,8))})),categories:ns,protocols:rs.filter(r=>r[2]===b).map(r=>[r[8],r[9],r[5],r[6]])}
+}
+function reportHTML(r){
+ let n=r.paths.length;
+ return '<p class="note">'+r.date+' · '+(r.example?'Пример на вымышленных данных':'По загруженным записям')+' · До '+r.depth+' звеньев'+(r.onlyVerified?' · Только проверенные':'')+'</p><h1>'+esc(r.person)+' и '+esc(r.company)+'</h1><p>Найдено цепочек — '+n+'. Из них полностью отмечены как проверенные — '+r.verified+'. '+(r.limited?'Достигнут лимит. Показана часть результатов.':'')+'</p><section><h2>Рекомендации</h2>'+(r.categories.map(([c,k,t])=>'<p><b>'+esc(c)+' · '+k+' из '+t+' ('+pct(100*k/t)+')</b> закупок с рекомендациями этого сотрудника.</p>').join('')||'<p>Протоколов с рекомендациями нет.</p>')+r.protocols.map(([c,id,s,v])=>'<p class="note">'+esc(c)+' · '+esc(id)+' · '+esc(s)+' · '+(v==='Да'?'проверено':'требует проверки')+'</p>').join('')+'</section>'+r.paths.map(p=>'<section><h2>'+esc(p.route.join(' → '))+'</h2>'+evidence({es:p.links})+'</section>').join('')+'<section><h2>Что проверить вручную</h2><p>Сверьте личности, даты работы и роль сотрудника в выборе поставщика. Сопоставьте условия предложений с протоколами. Совпадение имени или контакт в соцсети сами по себе не доказывают конфликт интересов.</p><p class="note">Поиск ограничен загруженными записями. Отметки ставит автор таблицы. Периоды не сравниваются автоматически. Рекомендация не означает победу в закупке.</p></section>'
+}
+function sufficient(){return !!$('a').value&&!!$('b').value&&!limited&&(paths.length>0||counts(data.filter(r=>$('filter').value==='all'||r[6]==='Да'),$('a').value,$('b').value).some(r=>r[1]>0))}
+$('buyerA').onchange=$('buyerB').onchange=$('again').onclick=resetBuyer;
+$('prepare').onclick=()=>{
+ $('a').value=$('buyerA').value;$('b').value=$('buyerB').value;$('depth').value='3';$('filter').value='all';run();
+ const valid=sufficient()&&$('price').checkValidity()&&+$('price').value>=1;
+ $('ready').hidden=!valid;
+ $('offerTitle').textContent=valid?'Отчёт подготовлен':'Оплата недоступна';
+ $('offerText').textContent=valid?'В базе есть данные по выбранной паре. После тестовой оплаты вы увидите отчёт с источниками. Часть записей может требовать проверки.':limited?'Поиск достиг лимита. Уточните данные.':!sufficient()?'Мы не нашли цепочек или рекомендаций этого подрядчика. Добавьте источники.':'Проверьте цену в калькуляторе.';
+ $('amount').textContent=money(+$('price').value)
+};
+$('pay').onclick=()=>{if($('ready').hidden||!sufficient())return;$('clientReport').innerHTML=reportHTML(buildReport());$('checkout').hidden=true;$('receipt').hidden=false;$('ready').hidden=true};
+$('customerPrint').onclick=$('print').onclick=()=>{$('paper').innerHTML=reportHTML(buildReport());window.print()};
+$('order').onclick=()=>{
+ if(!sufficient()||+$('price').value>1000000||!$('price').checkValidity()||+$('price').value<1){alert('Нужны данные по выбранной паре без ограничения выдачи и корректная цена.');return}
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({price:+$('price').value,report:buildReport()})],{type:'application/json'}));link.download='order.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+};
+const clean=s=>' '+key(s).replace(/ё/g,'е').replace(/[^а-яa-z0-9-]+/g,' ').trim()+' ';
+function mentioned(text,names){
+ let body=clean(text);return names.filter(x=>{let parts=clean(x).trim().split(' ');return parts.length>=2&&(body.includes(clean(x))||body.includes(' '+parts.reverse().join(' ')+' '))})
+}
+let candidates=[];
+function hideMatches(){candidates=[];$('matches').innerHTML='';$('append').hidden=true}
+for(let id of ['excerpt','reference','company'])$(id).oninput=hideMatches;
+$('match').onclick=()=>{
+ hideMatches();candidates=mentioned($('excerpt').value,[...types.keys()].filter(x=>types.get(x)===P));
+ $('matches').innerHTML=candidates.map((n,i)=>'<label><input type="checkbox" id="hit'+i+'">'+esc(n)+'</label>').join('')||'Совпадений нет. Проверьте написание имени и список людей в базе.';$('append').hidden=!candidates.length
+};
+$('append').onclick=()=>{try{
+ const rows=candidates.filter((n,i)=>$('hit'+i).checked).map(n=>[n,P,$('company').value.trim(),O,'Упоминание в документе',$('reference').value.trim(),'Нет','','','']);
+ if(!rows.length)throw Error('Отметьте нужные имена.');
+ data=validate([...data,...rows]);dirty=true;hideMatches();$('excerpt').value='';refresh();$('b').value=rows[0][2];run();copyOptions();$('dlg').close()
+ }catch(err){alert(err.message)}};
+refresh();tab('client')
+</script></html>
